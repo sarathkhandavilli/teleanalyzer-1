@@ -1,0 +1,160 @@
+CREATE SCHEMA IF NOT EXISTS `cfd_veltris_ai` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+USE `cfd_veltris_ai`;
+
+CREATE TABLE IF NOT EXISTS `test_case_details` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `testcaseId` varchar(255) DEFAULT NULL,
+  `imsi` varchar(200) DEFAULT NULL,
+  `msisdn` varchar(200) DEFAULT NULL,
+  `pcap_start_time` datetime DEFAULT NULL,
+  `pcap_end_time` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updated` varchar(1) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_testcase` (`testcaseId`)
+) ENGINE=InnoDB AUTO_INCREMENT=1573 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `call_details` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `testcaseId` varchar(255) DEFAULT NULL,
+  `serviceStartTime` datetime DEFAULT NULL,
+  `serviceEndTime` datetime DEFAULT NULL,
+  `cdr_result` enum('success','fail') DEFAULT NULL,
+  `failure_level` enum('CALL','REGISTER','S1AP','NGAP','OTHER') DEFAULT NULL,
+  `rca_report` varchar(5000) DEFAULT NULL,
+  `root_node` varchar(255) DEFAULT NULL,
+  `call_status` enum('success','fail','abort') DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `count_comments` varchar(2048) DEFAULT NULL,
+  `updated` varchar(1) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `testcaseId` (`testcaseId`),
+  CONSTRAINT `call_details_ibfk_1` FOREIGN KEY (`testcaseId`) REFERENCES `test_case_details` (`testcaseId`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=2056 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `call_summary` (
+  `ID` int NOT NULL AUTO_INCREMENT,
+  `TestCaseId` varchar(255) DEFAULT NULL,
+  `Timestamp` datetime DEFAULT NULL,
+  `Protocol` varchar(50) DEFAULT NULL,
+  `Node` varchar(50) DEFAULT NULL,
+  `MSISDN` varchar(512) DEFAULT NULL,
+  `IMSI` varchar(512) DEFAULT NULL,
+  `Status` varchar(50) DEFAULT NULL,
+  `file_path` varchar(512) DEFAULT NULL,
+  `score` varchar(50) DEFAULT NULL,
+  `detailed_report` varchar(5000) DEFAULT NULL,
+  `error_details` varchar(5000) DEFAULT NULL,
+  `Start` varchar(50) DEFAULT NULL,
+  `END` varchar(50) DEFAULT NULL,
+  `created_date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `position_weight` float DEFAULT NULL,
+  `protocol_weight` float DEFAULT NULL,
+  `cascade_penalty` float DEFAULT NULL,
+  `final_score` float DEFAULT NULL,
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,
+  `uploaded_by` varchar(2048) DEFAULT NULL,
+  `comments` varchar(2048) DEFAULT NULL,
+  `process_in_queue` int DEFAULT NULL,
+  `updated_date` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `call_id` int DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `idx_call_summary_call_id` (`call_id`),
+  CONSTRAINT `fk_call_details` FOREIGN KEY (`call_id`) REFERENCES `call_details` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_call_summary_call_id` FOREIGN KEY (`call_id`) REFERENCES `call_details` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=21072 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `analysis_details` (
+  `ID` int NOT NULL AUTO_INCREMENT,
+  `src_ip` varchar(255) DEFAULT NULL,
+  `dst_ip` varchar(255) DEFAULT NULL,
+  `status_code` varchar(255) DEFAULT NULL,
+  `status_line` varchar(255) DEFAULT NULL,
+  `cseq_method` varchar(255) DEFAULT NULL,
+  `reason_cause_sip` varchar(255) DEFAULT NULL,
+  `reason_protocols` varchar(255) DEFAULT NULL,
+  `reason_text` varchar(255) DEFAULT NULL,
+  `reason_cause_other` varchar(255) DEFAULT NULL,
+  `prediction` varchar(50) DEFAULT NULL,
+  `probability_score` varchar(255) DEFAULT NULL,
+  `responsible_protocol` varchar(255) DEFAULT NULL,
+  `src_probability` varchar(255) DEFAULT NULL,
+  `dst_probability` varchar(255) DEFAULT NULL,
+  `src_node` varchar(255) DEFAULT NULL,
+  `dst_node` varchar(255) DEFAULT NULL,
+  `result_code` varchar(255) DEFAULT NULL,
+  `experimental_result` varchar(255) DEFAULT NULL,
+  `flags` varchar(255) DEFAULT NULL,
+  `error_message` varchar(255) DEFAULT NULL,
+  `experimental_result_code` varchar(50) DEFAULT NULL,
+  `cmd_code` varchar(50) DEFAULT NULL,
+  `packet_number` varchar(50) DEFAULT NULL,
+  `packet_timestamp` datetime DEFAULT NULL,
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  `testcaseid` varchar(255) DEFAULT NULL,
+  `call_summary_id` varchar(255) DEFAULT NULL,
+  `procedurecode` varchar(255) DEFAULT NULL,
+  `criticality` varchar(255) DEFAULT NULL,
+  `nas_5gs_mm_message_type` varchar(255) DEFAULT NULL,
+  `cause` varchar(50) DEFAULT NULL,
+  `pdusessionresourcesetuprequest_element` varchar(255) DEFAULT NULL,
+  `pdusessionresourcesetuprequesttransfer` varchar(255) DEFAULT NULL,
+  `headers_status` varchar(50) DEFAULT NULL,
+  `headers_content_type` varchar(2048) DEFAULT NULL,
+  `resultcode` varchar(255) DEFAULT NULL,
+  `protocolop` varchar(255) DEFAULT NULL,
+  `json_payload` varchar(2048) DEFAULT NULL,
+  `nas_5gs_sm_message_type` varchar(255) DEFAULT NULL,
+  `nas_5gs_mm_5gmm_cause` varchar(255) DEFAULT NULL,
+  `nas_5gs_sm_5gsm_cause` varchar(255) DEFAULT NULL,
+  `ngap_pdu` varchar(255) DEFAULT NULL,
+  `radionetwork` varchar(255) DEFAULT NULL,
+  `transport` varchar(255) DEFAULT NULL,
+  `nas` varchar(255) DEFAULT NULL,
+  `protocol` varchar(255) DEFAULT NULL,
+  `misc` varchar(255) DEFAULT NULL,
+  `nas_eps_nas_msg_emm_type` varchar(255) DEFAULT NULL,
+  `nas_eps_nas_msg_esm_type` varchar(255) DEFAULT NULL,
+  `s1ap_pdu` varchar(50) DEFAULT NULL,
+  `nas_eps_emm_cause` varchar(100) DEFAULT NULL,
+  `nas_eps_esm_cause` varchar(100) DEFAULT NULL,
+  `flags_rcode` varchar(255) DEFAULT NULL,
+  `response_code` varchar(255) DEFAULT NULL,
+  `response_phrase` varchar(255) DEFAULT NULL,
+  `content_type` varchar(255) DEFAULT NULL,
+  `errorMessage` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=27206 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `config_variables` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `key` varchar(255) DEFAULT NULL,
+  `value` varchar(255) DEFAULT NULL,
+  `created_date` timestamp NULL DEFAULT NULL,
+  `updated_date` timestamp NULL DEFAULT NULL,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `error_details_map` (
+  `value` varchar(255) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `feature` varchar(255) DEFAULT NULL,
+  `protocol` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `ip_interface_node` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `IP` varchar(50) DEFAULT NULL,
+  `Interface` varchar(100) DEFAULT NULL,
+  `Node` varchar(50) DEFAULT NULL,
+  `created_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_date` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  UNIQUE KEY `id` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=530 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

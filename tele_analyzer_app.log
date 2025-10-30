@@ -1,0 +1,11 @@
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [db_service:61] - <module> - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/db_service.py - Loaded configuration, using analysis_details_table analysis_details, pool_size 5
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [db_service:98] - initialize_db_pool - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/db_service.py - Initializing database connection pool with size 5...
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [db_service:106] - initialize_db_pool - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/db_service.py - Database connection pool initialized successfully.
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [imsi_fetcher:29] - <module> - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/imsi_fetcher.py - Ldap profile url loaded successfully.
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [api:78] - <module> - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/app.py - netscout_folder_path: /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/transactional_logs_analysis/Netscout
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [api:79] - <module> - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/app.py - sigos_folder_path: /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/transactional_logs_analysis/manual_sigos_report_logs
+2025-10-13 15:00:30 - INFO - [N/A] - PID:18432 - TID:8595589120 - [api:87] - <module> - /Users/surya/Documents/Tele__Analyzer/Call_failure_detection/src/app.py - Loaded configuration, using port 9001
+ * Serving Flask app 'app'
+ * Debug mode: off
+Address already in use
+Port 9001 is in use by another program. Either identify and stop that program, or start the server with a different port.

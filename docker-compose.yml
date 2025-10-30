@@ -1,0 +1,56 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tele_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "Veltris@123456789"
+      MYSQL_DATABASE: "cfd_veltris_ai"
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./Call_failure_detection/src/db_schema:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  tele_analyzer:
+    platform: linux/amd64
+    build:
+      context: ./Call_failure_detection/src
+      dockerfile: Dockerfile
+    container_name: tele_analyzer
+    ports:
+      - "9001:9001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PYTHONUNBUFFERED: "1"
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASS: "Veltris@123456789"
+      DB_NAME: cfd_veltris_ai
+      DB_PORT: "3306"
+    volumes:
+      - tele_data:/src/transactional_logs_analysis
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./call-failure-detection-frontend
+      dockerfile: Dockerfile
+    container_name: tele_frontend
+    ports:
+      - "9002:9002"
+    env_file:
+      - ./call-failure-detection-frontend/.env
+    depends_on:
+      - tele_analyzer
+    restart: unless-stopped
+
+volumes:
+  tele_data:
+  mysql_data:
